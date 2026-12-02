@@ -13,8 +13,9 @@ class OrderForm(forms.ModelForm):
         fields = ['number', 'date', 'organization','comment'] 
 
         widgets = {
-            'number': forms.TextInput(attrs={'class': "form-control"}),
-            'date': forms.DateInput(attrs={'type': 'date', 'class':"form-control"}),
+            'number': forms.TextInput(attrs={'class': "form-control", "class": "text-start"}),
+            'date': forms.DateInput(attrs={'type': 'date', 'class':"form-control", "class": "text-end"}),
+            'comment': forms.Textarea(attrs={"class": "w-100", "rows":"2"})
         }
 
         labels = {
@@ -28,28 +29,34 @@ class OrderForm(forms.ModelForm):
         org = None
         if 'org' in kwargs:
             org = kwargs.pop('org')
-        super().__init__(*args, **kwargs)    
+        super().__init__(*args, **kwargs) 
+        self.fields["organization"].empty_label = "Выберите значение"   
         self.fields["organization"].widget.attrs.update({"class": "form-select"})
-        self.fields["number"].widget.attrs.update({"class": "text-start"})
-        self.fields["date"].widget.attrs.update({"class": "text-end"})
-        self.fields["comment"].widget.attrs.update({"class": "w-100", "rows":"2"})
         if org is not None:    
             self.fields["organization"].widget.attrs.update({"disabled":None});
             self.fields["organization"].widget.choices = [(org.uuid, org.name)];
+
+# Меняем текст по умолчанию при выборе
+def field_callback(db_field, **kwargs):
+    form_field = db_field.formfield(**kwargs)
+    # Если у виджета есть атрибут empty_label, меняем его
+    if hasattr(form_field, 'empty_label'):
+        form_field.empty_label = 'Выберите вариант'  # Меняем текст по умолчанию
+    return form_field
 
 OrderAssortFormSet = inlineformset_factory(
     parent_model=OrderModel,  # Родительская модель
     model=OrderAssortmentTableModel,  # Модель, которая будет редактироваться через inline-формы
     fields=['assortment','count', 'price', 'summa'],  # Поля, доступные для изменения
-    #form=OrderForm,
-    extra=1,  # Количество дополнительных пустых форм
+    extra=1, # Количество дополнительных пустых форм
+    formfield_callback=field_callback,     
     can_delete=True, # Возможность удалять связанные объекты
     can_delete_extra=True,
     widgets={
-        'num': forms.TextInput(attrs={'class': "form-control text-end", 'readonly': 'readonly'}),
-        'assortment': forms.Select(attrs={'class': "form-select"}),
+        'assortment': forms.Select(attrs={'class': "form-select", 'empty_label': "Выберите значение"}),
         'count': forms.TextInput(attrs={'class': "form-control text-end", 'onchange': 'onChange(this)'}),
         'price': forms.TextInput(attrs={'class': "form-control text-end", 'onchange': 'onChange(this)'}),
         'summa': forms.TextInput(attrs={'class': "form-control text-end", 'onchange': 'onChange(this)'}),
-    }
-)    
+    },
+)  
+
