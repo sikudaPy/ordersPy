@@ -82,6 +82,7 @@
 </div>
 
 <script>  
+  var hideLines = 50; //set extra 50
 
   function onFilter(){
     const url = new URL(window.location.href);
@@ -113,42 +114,47 @@
   }
   
   async function onNewLine(){ 
-    const totalForm = document.getElementById('id_table-TOTAL_FORMS');
-    const lastIndex = parseInt(totalForm.value)-1;
-    const containerForms = document.getElementById("itemModalBodyLines");
-    const lastLine = containerForms.lastElementChild;
-    const clonedLine   = containerForms.lastElementChild.cloneNode(true);
-    tempPrefix = 'table-'+lastIndex.toString()+'/g'
-    clonedLine.innerHTML = clonedLine.innerHTML.replace(tempPrefix, 'table-'+(lastIndex+1).toString());
-    containerForms.appendChild(clonedLine);
-    containerForms.lastElementChild.children[0].children[0].value = lastIndex + 2;
-    totalForm.value = lastIndex + 2;
+    const totalForms = document.getElementById("itemModalBodyLines");
+    let lines = totalForms.querySelectorAll('.input-group');
+    const num = lines.length;
+    if( totalForms && num > 0 ){  
+      for(i = num-hideLines; i<num; i++){
+        if(lines[i].style.display = 'none'){
+          lines[i].style.display  = ''
+          break;
+        }
+      } 
+      hideLines--;
+      setNumLines();
+    }
+    // const totalForm = document.getElementById('id_table-TOTAL_FORMS');
+    // const lastIndex = parseInt(totalForm.value)-1;
+    // const containerForms = document.getElementById("itemModalBodyLines");
+    // const lastLine = containerForms.lastElementChild;
+    // const clonedLine   = containerForms.lastElementChild.cloneNode(true);
+    // tempPrefix = 'table-'+lastIndex.toString()+'/g'
+    // clonedLine.innerHTML = clonedLine.innerHTML.replace(tempPrefix, 'table-'+(lastIndex+1).toString());
+    // containerForms.appendChild(clonedLine);
+    // containerForms.lastElementChild.children[0].children[0].value = lastIndex + 2;
+    // totalForm.value = lastIndex + 2;
   }
   
   async function onDeleteLine(curDelete){
     const currentLine   = curDelete.parentNode.parentNode; 
     currentLine.hidden = true;
     curDelete.parentNode.children[0].children[0].checked = true;
-  
-    //нумерация строк последовательная
-    const totalForms = document.getElementById("itemModalBodyLines"); 
-    const linesList = totalForms.getElementsByClassName('input-group');
-    let k = 1;
-    for (let i = 0; i < linesList.length; i++) {
-      if(!linesList[i].hidden)
-        linesList[i].children[0].children[0].value = k++;//номер строки
-    }   
+    setNumLines();   
   }
 
-  function setIdElem(item, newCountId){
-    if(item && item.id){
-      const strId = item.id;
-      if(typeof strId === 'string' && strId.startsWith("orderassortmenttablemodel_set")){
-        const elemArray = strId.split("-");
-        item.id = "orderassortmenttablemodel_set"+"-"+newCountId+"-"+elemArray[2]
-      }   
-    }
-  }
+  // function setIdElem(item, newCountId){
+  //   if(item && item.id){
+  //     const strId = item.id;
+  //     if(typeof strId === 'string' && strId.startsWith("orderassortmenttablemodel_set")){
+  //       const elemArray = strId.split("-");
+  //       item.id = "orderassortmenttablemodel_set"+"-"+newCountId+"-"+elemArray[2]
+  //     }   
+  //   }
+  // }
 
   async function onChange(element){
    const totalForms = document.getElementById("itemModalBodyLines");
@@ -177,14 +183,24 @@
   }
 
   function hideLastEmptyLines(){
-    // const totalForms = document.getElementById("itemModalBodyLines");
-    // let lines = totalForms.querySelectorAll('.input-group');
-    // if( totalForms && lines.length > 0 ){
-    //   const num = lines.length;
-    //   for(i = 1; i<10; i++){
-    //     lines[num-i].style.display = 'none';
-    //   }   
-    // }     
+    const totalForms = document.getElementById("itemModalBodyLines");
+    let lines = totalForms.querySelectorAll('.input-group');
+    const num = lines.length;
+    if( totalForms && num > 0 ){
+      for(i = num-hideLines; i<num; i++)
+        lines[i].style.display = 'none';   
+    } 
+  }  
+  
+  function setNumLines(){
+    //нумерация строк последовательная
+    const totalForms = document.getElementById("itemModalBodyLines"); 
+    const linesList = totalForms.getElementsByClassName('input-group');
+    let k = 1;
+    for (let i = 0; i < linesList.length; i++) {
+      if(!linesList[i].hidden)
+        linesList[i].children[0].children[0].value = k++;//номер строки
+    }
   } 
 </script>
 {% endblock %}

@@ -136,8 +136,8 @@ def order_save(request, order=None):
             item.order = order
             item.save()
 
-        for item in assort_formset.deleted_objects:
-            item.delete()    
+        # for item in assort_formset.deleted_objects:
+        #     item.delete()    
     else:
         return render(request, 'order_all_item.html',
                               {
