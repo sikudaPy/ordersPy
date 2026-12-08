@@ -1,4 +1,4 @@
-Django>=5.2
+Django>=6.1
 djangorestframework
 pyside6
 pyinstaller
