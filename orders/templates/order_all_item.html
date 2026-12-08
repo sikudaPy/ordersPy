@@ -1,18 +1,7 @@
 <div>
 {% csrf_token %}
 {{ order_form.uuid.as_hidden }}
-<div class="d-sm-none">
-    <div class="input-group mb-3">
-    <span class="input-group-text"> Номер </span>
-    {{ order_form.number }}
-    </div>
-    <div class="input-group mb-3">
-    <span class="input-group-text mx-1"> от </span>
-    {{ order_form.date }}
-    </div>
-    </div>    
-</div>
-<div class="d-none d-sm-block">
+<div>
     <div class="input-group mb-3">
     <span class="input-group-text"> Номер </span>
     {{ order_form.number }}

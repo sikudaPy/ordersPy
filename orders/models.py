@@ -1,8 +1,7 @@
-from django.contrib.auth.models import User
 from django.db import models
 import uuid
 from assortment.models import AssortmentModel
-from organizations.models import OrganizationModel, ManagerModel
+from organizations.models import OrganizationModel
 
 class OrderModel(models.Model):
     uuid = models.UUIDField(primary_key=True, default=uuid.uuid4)

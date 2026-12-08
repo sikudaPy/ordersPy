@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.http import HttpResponse
-from .models import OrganizationModel, AssortmentModel, ManagerModel, OrderModel, OrderAssortmentTableModel
+from .models import OrderModel, OrderAssortmentTableModel
 
 class OrderAssortmentlInline(admin.TabularInline):
     model = OrderAssortmentTableModel

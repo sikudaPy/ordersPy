@@ -23,8 +23,9 @@
             <a class="nav-link disabled" aria-disabled="true"> </a>
           </li>
         </ul>
-        <a class="btn btn-outline-secondary m-2" role="button" data-bs-toggle="modal" data-bs-target="#itemModal" onclick="onNewItem()">Создать</a>
+        <a class="btn btn-success m-2" role="button" data-bs-toggle="modal" data-bs-target="#itemModal" onclick="onNewItem()">Создать</a>
         <input class="form-control me-2" type="text" onchange="onFilter()" id="findString" placeholder="Фильтр..." value="{{ strFind }}"/>
+        <!-- a class="btn btn-secondary m-2" role="button" data-bs-toggle="modal" data-bs-target="#itemModal" onclick="onSettings()">Настройки</a -->
       </div>
     </div>
   </nav>
@@ -36,7 +37,7 @@
         <tr> 
           <th class="col-1">Номер заказа</th>
           <th class="col-1">Дата заказа</th>
-          <th class="сol-1 text-center d-none d-lg-block">Организация</th>
+          <th class="сol-1 text-center d-none d-lg-block" style="height: 56px;">Организация</th>
           <th class="col-6 text-center">Комментарий</th>
           <th class="col-1">Сумма</th>
         </tr>

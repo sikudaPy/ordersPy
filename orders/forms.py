@@ -1,7 +1,7 @@
 from django.forms import modelformset_factory, inlineformset_factory
 from django import forms
 from .models import OrderModel, OrderAssortmentTableModel
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm
 
 class LoginForm(AuthenticationForm):
     username = forms.CharField(label='Имя пользователя')
@@ -30,7 +30,7 @@ class OrderForm(forms.ModelForm):
         if 'org' in kwargs:
             org = kwargs.pop('org')
         super().__init__(*args, **kwargs) 
-        self.fields["organization"].empty_label = "Выберите значение"   
+        self.fields["organization"].empty_label = "Выберите вариант"   
         self.fields["organization"].widget.attrs.update({"class": "form-select"})
         if org is not None:    
             self.fields["organization"].widget.attrs.update({"disabled":None});
