@@ -64,15 +64,21 @@
           <h4 class="modal-title" id="itemModalTitle"></h4>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
-        <div class="modal-body" id="itemModalBody"> <!-- container -->
+        <div class="modal-body" id="itemModalBody"> 
+          <!-- container -->
         </div>
-        <div class="modal-footer">
+        <!-- div class="modal-footer">
           <div class="hstack gap-3">
             <button type="button" class="btn btn-danger" data-bs-dismiss="modal" onclick="onDeleteItem()">Delete</button>
-            <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Записать</button>
+            <button type="submit" class="btn btn-primary me-auto" data-bs-dismiss="modal">Записать</button>
             <div class="vr"></div>
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
-          </div> 
+          </div>   
+        </div -->
+        <div class="hstack gap-3 justify-content-between">
+            <button type="button" class="btn btn-danger m-3" data-bs-dismiss="modal" onclick="onDeleteItem()">Delete</button>
+            <button type="submit" class="btn btn-primary m-3" data-bs-dismiss="modal">Записать</button>
+            <button type="button" class="btn btn-secondary m-3" data-bs-dismiss="modal">Закрыть</button>
         </div>
       </div>
     </form>

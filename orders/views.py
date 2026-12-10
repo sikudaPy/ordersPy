@@ -66,7 +66,7 @@ def order_list(request):
 
     org = get_organization_by_request(request)
     orders = get_orders_by_request(request, org)
-    template = loader.get_template('orders_all.html')
+    template = loader.get_template('orders_list.html')
     
     context = {
         'title': "Заказы для организации: "+"Все организации" if org is None else org.name,
@@ -84,7 +84,7 @@ def order_new(request):
     else:
         order_form = OrderForm(org=org)
         assort_formset = OrderAssortFormSet()
-        return render(request, 'order_all_item.html', 
+        return render(request, 'order_item.html', 
                       {
                           'order_form': order_form,
                           'assort_formset': assort_formset
@@ -99,7 +99,7 @@ def order_edit(request, pk):
     else:
         order_form = OrderForm(instance=order, org=org)
         assort_formset = OrderAssortFormSet(instance=order)
-        return render(request, 'order_all_item.html',
+        return render(request, 'order_item.html',
                       {
                           'order_form': order_form,
                           'assort_formset': assort_formset
@@ -139,7 +139,7 @@ def order_save(request, order=None):
         # for item in assort_formset.deleted_objects:
         #     item.delete()    
     else:
-        return render(request, 'order_all_item.html',
+        return render(request, 'order_item.html',
                               {
                                   'order_form': order_form,
                                   'assort_formset': assort_formset
