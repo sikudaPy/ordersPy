@@ -4,10 +4,10 @@ from PySide6.QtCore import  QModelIndex, QAbstractTableModel, Qt
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QApplication, QMainWindow, QTableView, QHeaderView, QVBoxLayout, QLabel, QPushButton, QWidget, QHBoxLayout, QLineEdit
 from PySide6.QtNetwork import QNetworkAccessManager,  QNetworkReply
-
 from order_const import  getRequestAuth
 from order_item import ItemDialog
 
+from PySide6 import QtWidgets
 
 class TableModel(QAbstractTableModel):
     def __init__(self): #, data):
@@ -141,7 +141,7 @@ class MainWindow(QMainWindow):
         #self.table.resizeColumnToContents(4)
         self.table.update       
 
-    # @Slot()
+    #@Slot()
     def create_item(self):
         dialog = ItemDialog(self, self.network_manager, "new")
         dialog.exec()
@@ -157,9 +157,14 @@ class MainWindow(QMainWindow):
     def find(self):
         self.start_request()
 
+
 app = QApplication(sys.argv)
+#['Breeze', 'Oxygen', 'Windows', 'Fusion']
+app.setStyle(QtWidgets.QStyleFactory.create("Fusion"))
+#app.setStyle("Breeze")
+
 window = MainWindow()
 window.setMinimumWidth(800)
 window.setMinimumHeight(600)
 window.show()
-app.exec()    
+app.exec()

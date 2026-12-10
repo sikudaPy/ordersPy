@@ -244,7 +244,7 @@ class ItemDialog(QDialog):
             asrt_combo = self.table.cellWidget(index, 0)
             json_line = {
                 "num": index,
-                "assortment": asrt_combo.itemData(self.data_org.currentIndex()).toString(),
+                "assortment": asrt_combo.itemData(asrt_combo.currentIndex()).toString(),
                 "count": self.table.cellWidget(index, 1).text().replace(",", "."),
                 "price": self.table.cellWidget(index, 2).text().replace(",", "."),
                 "summa": self.table.cellWidget(index, 3).text().replace(",", "."),    
